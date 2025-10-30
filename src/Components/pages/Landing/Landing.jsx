@@ -6,9 +6,11 @@ import "./Landing.scss";
 
 const Landing = () => {
   const [menuOpen, setMenuOpen] = useState(false);
-
+  const [isLogin, setIsLogin] = useState(false);
   // Блокируем скролл фона, когда открыт off-canvas
   useEffect(() => {
+    setIsLogin(localStorage.getItem('accessToken'));
+    
     const prev = document.body.style.overflow;
     if (menuOpen) document.body.style.overflow = "hidden";
     return () => { document.body.style.overflow = prev; };
@@ -26,7 +28,16 @@ const Landing = () => {
 
             {/* Desktop-набор действий (на md- скрывается) */}
             <nav className="landing__actions" aria-label="Авторизация">
-              <Link to="/login" className="landing__btn landing__btn--secondary">Вход</Link>
+              <Link to={
+                isLogin
+                ? "/crm"
+                : "/login"
+              } className="landing__btn landing__btn--secondary">
+               {
+                isLogin
+                ? 'Открыть профиль'
+                : 'Вход'
+              }</Link>
               <Link to="/submit-application" className="landing__btn landing__btn--primary">Оставить заявку</Link>
               <div className="landing__lang"><Lang /></div>
             </nav>
@@ -55,11 +66,19 @@ const Landing = () => {
 
           <nav className="landing__panel-body">
             <Link
-              to="/login"
+              to={
+                isLogin
+                ? "/crm"
+                : "/login"
+              }
               className="landing__btn landing__btn--secondary landing__btn--block"
               onClick={() => setMenuOpen(false)}
             >
-              Вход
+              {
+                isLogin
+                ? 'Открыть профиль'
+                : 'Вход'
+              }
             </Link>
             <Link
               to="/submit-application"
