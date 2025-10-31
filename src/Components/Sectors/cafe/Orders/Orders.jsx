@@ -13,6 +13,7 @@ import {
 import api from "../../../../api";
 import { getAll as getAllClients, createClient } from "../Clients/clientStore";
 import "./Orders.scss";
+import CookModal from "./CookModal";
 
 /* ==== helpers ==== */
 const listFrom = (res) => res?.data?.results || res?.data || [];
@@ -740,13 +741,17 @@ const Orders = () => {
               onChange={(e) => setQuery(e.target.value)}
             />
           </div>
-
-          <button
+            {
+              localStorage.getItem('userData') && JSON.parse(localStorage.getItem('userData')).role === 'повара'
+              ? ''
+              :<button
             className="orders__btn orders__btn--primary"
             onClick={openCreate}
           >
             <FaPlus /> Новый заказ
           </button>
+            }
+          
         </div>
       </div>
 
@@ -896,7 +901,45 @@ const Orders = () => {
 
       {/* Modal */}
       {modalOpen && (
-        localStorage.getItem('userData') && JSON.parse(localStorage.getItem('userData')).role === 'официант'
+        localStorage.getItem('userData') && JSON.parse(localStorage.getItem('userData')).role === 'повара'
+        ? <CookModal
+            saving={saving}
+            setModalOpen={setModalOpen}
+            saveForm={saveForm}
+            form={form}
+            setForm={setForm}
+            isEditing={isEditing}
+            tables={tables}
+            waiters={waiters}
+            busyTableIds={busyTableIds}
+            clientQ={clientQ}
+            setClientQ={setClientQ}
+            showAddClient={showAddClient}
+            setShowAddClient={setShowAddClient}
+            newClientName={newClientName}
+            setNewClientName={setNewClientName}
+            handleCreateClient={handleCreateClient}
+            addClientSaving={addClientSaving}
+            newClientPhone={newClientPhone}
+            setNewClientPhone={setNewClientPhone}
+            clientsErr={clientsErr}
+            clientsLoading={clientsLoading}
+            filteredClients={filteredClients}
+            addingId={addingId}
+            setAddingId={setAddingId}
+            menuItems={menuItems}
+            fmtMoney={fmtMoney}
+            menuImageUrl={menuImageUrl}
+            menuMap={menuMap}
+            addingQty={addingQty}
+            setAddingQty={setAddingQty}
+            addItem={addItem}
+            changeItemQty={changeItemQty}
+            toNum={toNum}
+            removeItem={removeItem}
+           
+        />
+        : localStorage.getItem('userData') && JSON.parse(localStorage.getItem('userData')).role === 'официант'
           ? <WaiterModal
             saving={saving}
             setModalOpen={setModalOpen}
