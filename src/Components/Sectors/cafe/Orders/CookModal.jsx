@@ -44,12 +44,19 @@ const CookModal = ({
     const [waiterName, setWaiterName] = useState('');
     const [table, setTable] = useState({});
     useEffect(() => {
-       setWaiterName( waiters.find(item =>{
-        return item.id === form.waiter
-       }).name);
-       setTable(tables.find(item =>{
-        return item.id === form.table
-       }));
+        if (waiters.find(item => {
+            return item.id === form.waiter
+        })) {
+            setWaiterName(waiters.find(item => {
+                return item.id === form.waiter
+            }).name);
+        } else{
+            setWaiterName('Без официанта')
+        }
+
+        setTable(tables.find(item => {
+            return item.id === form.table
+        }));
     }, [waiters, form])
     return (
         <div
@@ -81,8 +88,8 @@ const CookModal = ({
                         <div className="orders__field">
                             <label className="orders__label">Стол</label>
                             <span> {`Стол ${table.number}${table.places ? ` • ${table.places} мест` : ""
-                                                }`}</span>
-                         
+                                }`}</span>
+
                         </div>
 
                         {/* Гостей */}
@@ -98,7 +105,7 @@ const CookModal = ({
                         </div>
                     </div>
 
-                  
+
 
                     {/* Позиции */}
                     <div className="orders__itemsBlock">
@@ -112,7 +119,7 @@ const CookModal = ({
                                         <tr>
                                             <th>Блюдо</th>
                                             <th>Кол-во</th>
-                                         
+
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -137,16 +144,16 @@ const CookModal = ({
                                                     </td>
                                                     <td className="orders__qtyCell">
                                                         {it.quantity}
-                                                        
+
                                                     </td>
-                                                  
-                                                   
+
+
                                                 </tr>
                                             );
                                         })}
-                                        
+
                                     </tbody>
-                                
+
                                 </table>
                             </div>
                         ) : (
@@ -155,12 +162,12 @@ const CookModal = ({
                     </div>
 
 
-                    
+
 
                     <div className="orders__formActions">
-                      <button 
-                      className="orders__btn orders__btn--primary" 
-                      type="button">Взять заказ</button>
+                        <button
+                            className="orders__btn orders__btn--primary"
+                            type="button">Взять заказ</button>
 
                         <button
                             type="submit"

@@ -881,7 +881,13 @@ const Orders = () => {
                             onClick={() => openEdit(o)}
                             title="Изменить стол, официанта, гостей и позиции"
                           >
-                            <FaEdit /> Изменить
+                            {
+                              localStorage.getItem('userData') && JSON.parse(localStorage.getItem('userData')).role === 'повара'
+                              ? 'Посмотреть'
+                              : <>
+                               <FaEdit /> Изменить
+                              </>
+                            }
                           </button>
                         </>
                       ) : (
